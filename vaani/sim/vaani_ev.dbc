@@ -1,0 +1,52 @@
+VERSION "VAANI-EV 1.0"
+
+NS_ :
+
+BS_:
+
+BU_: BMS THERMAL VCU CHARGER BODY VAANI DIAG
+
+BO_ 257 BMS_Status: 8 BMS
+ SG_ SoC : 0|16@1+ (0.1,0) [0|100] "%" VAANI
+ SG_ PackVoltage : 16|16@1+ (0.1,0) [0|1000] "V" VAANI
+ SG_ PackCurrent : 32|16@1- (0.1,0) [-3000|3000] "A" VAANI
+ SG_ WarnOvertemp : 48|1@1+ (1,0) [0|1] "" VAANI
+ SG_ WarnDerate : 49|1@1+ (1,0) [0|1] "" VAANI
+
+BO_ 258 Thermal_Status: 8 THERMAL
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ PumpCurrent : 8|16@1+ (0.01,0) [0|50] "A" VAANI
+ SG_ PumpDuty : 24|8@1+ (1,0) [0|100] "%" VAANI
+ SG_ HeaterPower : 32|16@1+ (0.001,0) [0|10] "kW" VAANI
+
+BO_ 272 VCU_Motion: 8 VCU
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|300] "km/h" VAANI
+ SG_ Odometer : 16|32@1+ (0.01,0) [0|9999999] "km" VAANI
+
+BO_ 288 Charger_Status: 8 CHARGER
+ SG_ ChargePower : 0|16@1+ (0.1,0) [0|400] "kW" VAANI
+ SG_ ChargeState : 16|8@1+ (1,0) [0|2] "" VAANI
+
+BO_ 304 Body_Ambient: 8 BODY
+ SG_ AmbientTemp : 0|8@1+ (0.5,-40) [-40|87] "degC" VAANI
+
+BO_ 336 BMS_ModuleTemps: 16 BMS
+ SG_ ModTemp0 : 0|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp1 : 8|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp2 : 16|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp3 : 24|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp4 : 32|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp5 : 40|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp6 : 48|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp7 : 56|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp8 : 64|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp9 : 72|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp10 : 80|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp11 : 88|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp12 : 96|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp13 : 104|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp14 : 112|8@1+ (1,-40) [-40|215] "degC" VAANI
+ SG_ ModTemp15 : 120|8@1+ (1,-40) [-40|215] "degC" VAANI
+
+CM_ BO_ 336 "CAN-FD frame (16 byte payload): per-module max temperature.";
+CM_ SG_ 257 WarnOvertemp "Set by BMS when any module >= 55 degC.";
