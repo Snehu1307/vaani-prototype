@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAANI</title>
+<style>
+  :root {
+    --bg: #111214; --raise: #17181b; --hair: #26282c; --text: #ececea; --soft: #b9bbbf; --mute: #7d8086;
+    --accent: #d9a54c; --warn: #d9734c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+         font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100vh; }
+  .main { display: flex; flex-direction: column; min-height: 0; padding: 28px 48px 24px; }
+  .side { border-left: 1px solid var(--hair); background: var(--raise); padding: 28px 28px 24px; overflow-y: auto; }
+
+  .top { display: flex; align-items: baseline; gap: 24px; }
+  .mark { font-size: 13px; letter-spacing: .32em; font-weight: 600; }
+  .mark small { letter-spacing: .08em; font-weight: 400; color: var(--mute); margin-left: 12px; }
+  .toggle { margin-left: auto; display: flex; gap: 18px; font-size: 13px; color: var(--mute); }
+  .toggle button.on { color: var(--text); }
+  .toggle .sep { width: 1px; background: var(--hair); }
+
+  .thread { flex: 1; overflow-y: auto; padding: 36px 0 12px; scroll-behavior: smooth; }
+  .empty { color: var(--mute); max-width: 560px; }
+  .empty h1 { font-weight: 300; font-size: 30px; line-height: 1.25; color: var(--text); margin: 0 0 14px; letter-spacing: -.01em; }
+  .suggest { list-style: none; padding: 0; margin: 22px 0 0; }
+  .suggest li { border-top: 1px solid var(--hair); }
+  .suggest li:last-child { border-bottom: 1px solid var(--hair); }
+  .suggest button { display: block; width: 100%; text-align: left; padding: 11px 0; color: var(--soft); }
+  .suggest button:hover { color: var(--text); }
+
+  .turn { max-width: 760px; margin-bottom: 34px; }
+  .turn .ask { color: var(--mute); font-size: 14px; margin-bottom: 8px; }
+  .turn .ans { font-size: 20px; line-height: 1.5; font-weight: 400; letter-spacing: -.005em; }
+  .turn .foot { margin-top: 10px; font-size: 12px; color: var(--mute); }
+  .turn .foot b { color: var(--soft); font-weight: 500; }
+  .turn .foot i { font-style: normal; color: var(--accent); }
+  .turn svg { display: block; margin-top: 16px; }
+
+  .bar { display: flex; align-items: center; border-top: 1px solid var(--hair); padding-top: 16px; }
+  .bar input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--text); font-size: 17px; padding: 6px 0; }
+  .bar input::placeholder { color: #55585e; }
+  .bar button { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding-left: 16px; }
+
+  .label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; }
+  .block { margin-bottom: 30px; }
+  .stat { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+  .stat span { color: var(--mute); }
+  .mem { height: 4px; background: #222428; display: flex; margin: 4px 0 10px; }
+  .mem div { height: 100%; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--mute); }
+  .legend em { font-style: normal; display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 0; }
+  .tabs { display: flex; gap: 18px; font-size: 13px; color: var(--mute); margin-bottom: 10px; }
+  .tabs button.on { color: var(--text); }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 12px/1.55 "SF Mono", Menlo, Consolas, monospace; color: var(--soft);
+        max-height: 300px; overflow: auto; }
+  .why { font-size: 13px; color: var(--soft); }
+  .why div { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+  .why span:last-child { color: var(--mute); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+  th, td { text-align: left; padding: 5px 6px 5px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { color: var(--mute); font-weight: 500; }
+  .link { font-size: 13px; color: var(--accent); }
+  .bus { font: 12px/1.7 "SF Mono", Menlo, monospace; color: var(--soft); margin-top: 10px; }
+  .bus span { color: var(--mute); }
+  .quiet { color: var(--mute); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="main">
+    <div class="top">
+      <div class="mark">VAANI<small>vehicle assistant · on-device</small></div>
+      <div class="toggle">
+        <button data-m="driver" class="on">Driver</button><button data-m="engineer">Service</button>
+        <span class="sep"></span>
+        <button data-n="template" class="on">Exact</button><button data-n="slm">Natural</button>
+      </div>
+    </div>
+    <div class="thread" id="thread">
+      <div class="empty" id="empty">
+        <h1>Ask about this vehicle.</h1>
+        Answers come from the car's own logged data. Nothing leaves the vehicle.
+        <ul class="suggest" id="suggest"></ul>
+      </div>
+    </div>
+    <form class="bar" id="f"><input id="q" placeholder="Why has my range dropped?" autocomplete="off"><button>Ask</button></form>
+  </section>
+
+  <aside class="side">
+    <div class="block">
+      <p class="label">Inspector</p>
+      <div id="inspect" class="quiet">The plan, the SQL and the facts behind each answer appear here.</div>
+    </div>
+    <div class="block">
+      <p class="label">Edge budget</p>
+      <div class="mem" id="mem"></div>
+      <div class="legend" id="legend"></div>
+      <div style="margin-top:12px" id="stats"></div>
+    </div>
+    <div class="block">
+      <p class="label">Vehicle networks</p>
+      <button class="link" id="live">Replay today's drive</button>
+      <div class="bus" id="bus"></div>
+    </div>
+  </aside>
+</div>
+<script>
+const SUGGEST = ["Why has my driving range reduced over the last two weeks?", "When did fuel efficiency show the largest drop?",
+  "Show all ADAS disengagement events from yesterday.", "What happened before the battery overheating warning?",
+  "Compare energy consumption between city and highway driving.", "Is anything unusual this week?"];
+const NAMES = {cell_temp_max_c: "Cell temperature", coolant_temp_c: "Coolant temperature", pump_current_a: "Pump current",
+  charge_kw: "Charge power", pack_a: "Pack current", power_kw: "Power", ambient_c: "Outside air", heater_kw: "Heater",
+  speed_kph: "Speed", soc_pct: "State of charge"};
+let mode = "driver", narr = "template", last = null, tab = "plan";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+
+SUGGEST.forEach(q => $("suggest").insertAdjacentHTML("beforeend", `<li><button>${esc(q)}</button></li>`));
+$("suggest").onclick = e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); });
+document.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { narr = b.dataset.n; document.querySelectorAll("[data-n]").forEach(x => x.classList.toggle("on", x === b)); });
+$("f").onsubmit = e => { e.preventDefault(); const q = $("q").value.trim(); if (q) { ask(q); $("q").value = ""; } };
+
+function spark(c) {
+  if (!c || !c.y || c.y.length < 3) return "";
+  const W = 640, H = 96, L = 34, ys = c.y.concat(c.y2 || []).filter(v => v != null);
+  const lo = Math.min(...ys), hi = Math.max(...ys), sx = i => L + i * (W - L - 6) / (c.y.length - 1);
+  const sy = v => 8 + (1 - (v - lo) / ((hi - lo) || 1)) * (H - 28);
+  const d = a => a.map((v, i) => `${i ? "L" : "M"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">
+    <line x1="${L}" x2="${W}" y1="${H - 20}" y2="${H - 20}" stroke="#26282c"/>
+    <path d="${d(c.y)}" fill="none" stroke="#ececea" stroke-width="1.4"/>
+    ${c.y2 ? `<path d="${d(c.y2)}" fill="none" stroke="#d9a54c" stroke-width="1.4"/>` : ""}
+    <text x="0" y="14" fill="#7d8086" font-size="11">${hi.toFixed(0)}</text><text x="0" y="${H - 20}" fill="#7d8086" font-size="11">${lo.toFixed(0)}</text>
+    <text x="${L}" y="${H - 4}" fill="#7d8086" font-size="11">${esc(c.x[0])}</text>
+    <text x="${W}" y="${H - 4}" fill="#7d8086" font-size="11" text-anchor="end">${esc(c.label)} · ${esc(c.x[c.x.length - 1])}</text></svg>`;
+}
+
+async function ask(q) {
+  $("empty") && $("empty").remove();
+  const turn = document.createElement("div");
+  turn.className = "turn";
+  turn.innerHTML = `<div class="ask">${esc(q)}</div><div class="ans quiet">…</div>`;
+  $("thread").appendChild(turn);
+  $("thread").scrollTop = $("thread").scrollHeight;
+  const r = await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({q, mode, narrate: narr})})).json();
+  last = r;
+  const path = r.tier === 1 ? `language model wrote the plan` : `matched a known question (${r.route.confidence})`;
+  const cites = r.cites ? Object.entries(r.cites).filter(([k]) => k !== "snapshot").map(([k, v]) => `${k} ${[].concat(v).slice(0, 3).join(", ")}`).join(" · ") : "";
+  const guard = r.phrase ? ` · ${r.phrase.accepted ? "phrasing checked against facts" : "phrasing rejected, exact answer shown"}` : "";
+  const showChart = mode === "engineer" || ["before_event", "efficiency_drop", "trend"].includes(r.plan.op);
+  turn.innerHTML = `<div class="ask">${esc(q)}</div><div class="ans">${esc(r.answer)}</div>
+    ${showChart ? spark(r.chart) : ""}
+    <div class="foot"><i>${r.timing_ms.total < 1000 ? Math.round(r.timing_ms.total) + " ms" : (r.timing_ms.total / 1000).toFixed(1) + " s"}</i> · ${path}${guard}${cites ? " · " + esc(cites) : ""}</div>`;
+  $("thread").scrollTop = $("thread").scrollHeight;
+  inspect();
+  status();
+}
+
+function inspect() {
+  const r = last;
+  if (!r) return;
+  const plan = Object.fromEntries(Object.entries(r.plan).filter(([, v]) => v != null));
+  const tabs = ["plan", "sql", "facts"].concat(r.z ? ["why"] : []).concat(r.table ? ["rows"] : []);
+  if (!tabs.includes(tab)) tab = "plan";
+  let body = "";
+  if (tab === "plan") body = `<pre>${esc(JSON.stringify(plan, null, 2))}</pre><p class="quiet" style="margin-top:10px">route ${r.timing_ms.route} ms · plan ${r.timing_ms.plan} ms · query ${r.timing_ms.execute} ms · narrate ${r.timing_ms.narrate} ms${r.llm ? `<br>model: ${r.llm.gen_tokens} tokens at ${r.llm.gen_tps} tok/s, ${r.llm.prompt_tokens_new} new prompt tokens` : ""}</p>`;
+  if (tab === "sql") body = `<pre>${esc((r.sql || []).join("\n\n"))}</pre>`;
+  if (tab === "facts") body = `<pre>${esc(JSON.stringify(r.facts, null, 2))}</pre>`;
+  if (tab === "why") body = `<div class="why">${Object.entries(r.z).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) => `<div><span>${esc(NAMES[k] || k)}</span><span>${v > 0 ? "+" : ""}${v} σ vs 14-day baseline</span></div>`).join("")}</div>`;
+  if (tab === "rows") { const cols = Object.keys(r.table[0] || {}); body = `<table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${r.table.slice(0, 14).map(x => `<tr>${cols.map(c => `<td>${esc(x[c])}</td>`).join("")}</tr>`).join("")}</table>`; }
+  $("inspect").innerHTML = `<div class="tabs">${tabs.map(t => `<button data-t="${t}" class="${t === tab ? "on" : ""}">${t === "sql" ? "SQL" : t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>${body}`;
+  $("inspect").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; inspect(); });
+}
+
+async function status() {
+  const s = await (await fetch("/api/status")).json();
+  const lim = (s.cgroup && s.cgroup.limit_mb) || 2048, cur = (s.cgroup && s.cgroup.current_mb) || 0;
+  const slm = s.llama_rss_mb || 0, app = s.python_rss_mb || 0, rest = Math.max(0, Math.round(cur - slm - app));
+  $("mem").innerHTML = `<div style="width:${100 * slm / lim}%;background:#d9a54c"></div><div style="width:${100 * app / lim}%;background:#ececea"></div><div style="width:${100 * rest / lim}%;background:#55585e"></div>`;
+  $("legend").innerHTML = `<span><em style="background:#d9a54c"></em>model ${slm} MB</span><span><em style="background:#ececea"></em>app ${Math.round(app)} MB</span><span><em style="background:#55585e"></em>cache ${rest} MB</span>`;
+  const row = (k, v) => `<div class="stat"><span>${k}</span>${v}</div>`;
+  $("stats").innerHTML = row("Memory in use", `${cur || "–"} of ${lim} MB`) + row("Peak", `${(s.cgroup && s.cgroup.peak_mb) || "–"} MB`) +
+    row("CPU cores", s.affinity || s.cpus) + row("Language model", s.slm_up ? s.slm.replace(".gguf", "").replace("-instruct", "") : "off") +
+    row("History", `${s.from.slice(5, 10)} → ${s.to.slice(5, 10)}`) + row("Signal rows (1 Hz)", s.rows.toLocaleString()) +
+    row("Trips and events", `${s.trips} · ${s.events}`) + row("Store on flash", `${s.store_mb} MB`) + row("Network", "none (offline)");
+  if (s.live) {
+    const keys = Object.keys(s.live).sort();
+    $("bus").innerHTML = keys.map(k => `<span>${esc(k.padEnd(30, " ").replace(/ /g, "&nbsp;"))}</span>${s.live[k].toLocaleString()}`).join("<br>") + (s.live_running ? "<br><span>streaming…</span>" : "");
+  }
+}
+$("live").onclick = async () => { await fetch("/api/live", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"}); $("live").textContent = "Streaming today's drive"; };
+setInterval(status, 2000); status();
+// ?mode=engineer&ask=q1|q2&tab=why  (used for reproducible screenshots and the kiosk demo)
+const P = new URLSearchParams(location.search);
+if (P.get("mode")) document.querySelector(`[data-m="${P.get("mode")}"]`)?.click();
+if (P.get("ask")) (async () => {
+  for (const q of P.get("ask").split("|")) await ask(q);
+  if (P.get("tab")) { tab = P.get("tab"); inspect(); }
+})();
+</script>
+</body>
+</html>
