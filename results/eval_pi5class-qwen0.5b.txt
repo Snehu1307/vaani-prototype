@@ -1,0 +1,179 @@
+VAANI evaluation: pi5class-qwen0.5b
+============================================================
+{
+ "label": "pi5class-qwen0.5b",
+ "machine": "aarch64",
+ "cpus_visible": 2,
+ "slm": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+ "n": 122,
+ "boot_s": 26.3,
+ "plan_accuracy": 63.1,
+ "answer_accuracy": 63.1,
+ "memory": {
+  "cgroup": {
+   "current_mb": 827,
+   "peak_mb": 832,
+   "limit_mb": 2048,
+   "anon_mb": 306,
+   "file_mb": 512
+  },
+  "llama_rss_mb": 654,
+  "llama": {
+   "VmHWM": 654,
+   "VmRSS": 654,
+   "RssAnon": 174,
+   "RssFile": 480
+  },
+  "vaani_rss_mb": 217.6
+ },
+ "by_group": {
+  "case": {
+   "n": 19,
+   "plan_acc": 89.5,
+   "answer_acc": 89.5
+  },
+  "stat": {
+   "n": 48,
+   "plan_acc": 79.2,
+   "answer_acc": 79.2
+  },
+  "events": {
+   "n": 12,
+   "plan_acc": 75.0,
+   "answer_acc": 75.0
+  },
+  "trips": {
+   "n": 8,
+   "plan_acc": 100.0,
+   "answer_acc": 100.0
+  },
+  "novel": {
+   "n": 28,
+   "plan_acc": 3.6,
+   "answer_acc": 3.6
+  },
+  "guardrail": {
+   "n": 7,
+   "plan_acc": 57.1,
+   "answer_acc": 57.1
+  }
+ },
+ "latency_ms": {
+  "0": {
+   "n": 24,
+   "p50": 5.2,
+   "p95": 56.4,
+   "max": 77.9
+  },
+  "1": {
+   "n": 98,
+   "p50": 1796.2,
+   "p95": 2230.3,
+   "max": 2497.5
+  },
+  "all": {
+   "n": 122,
+   "p50": 1701.3,
+   "p95": 2217.7
+  }
+ },
+ "under_2s_pct": 86.1,
+ "slm_gen_tokens_per_s_median": 17.2,
+ "phrasing": {
+  "n": 20,
+  "guard_accepted_pct": 45.0,
+  "p50_ms": 2864.0
+ }
+}
+
+Incorrect answers:
+  #4 [case] Explain why I'm getting fewer km per charge over the last 14 days
+      op=trend gold=range_trend -> Daily average charging power is falling: 0.0 kW on 27 Nov → 0.0 kW on 10 Dec (-0.23 kW/day).
+  #8 [case] On which date did energy use per km jump the most?
+      op=compare_road gold=efficiency_drop -> City driving used 147 Wh/km and highway 151 Wh/km: city uses 2% less energy per km.
+  #26 [stat] What was my top speed on 2026-12-03?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #28 [stat] How fast did I go at most on 2026-11-23?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #33 [stat] Minimum ambient temperature on 2026-11-23?
+      op=search gold=stat -> 0 matching events found.
+  #34 [stat] What was the lowest outside temperature on December 6?
+      op=search gold=stat -> 0 matching events found.
+  #35 [stat] What was the lowest outside temperature on 2026-12-01?
+      op=search gold=stat -> 0 matching events found.
+  #36 [stat] What was the lowest outside temperature on November 27?
+      op=search gold=stat -> 0 matching events found.
+  #37 [stat] What was the lowest outside temperature on 8 Dec?
+      op=search gold=stat -> 2 matching events found.
+  #46 [stat] Peak charge rate on December 1?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #48 [stat] Peak charge rate on 2026-12-07?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #49 [stat] Peak charge rate on 2026-12-02?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #69 [events] How many ADAS disengagements were there on 10 Dec?
+      op=anomalies gold=events -> 1 signals look unusual Thu 10 Dec versus the 3 weeks before: ADAS disengagements 12.0 vs usual 0.9 on Thu 10 Dec (z=9.8, 1 day flagged).
+  #73 [events] How many ADAS disengagements were there on November 21?
+      op=anomalies gold=events -> Nothing unusual Sat 21 Nov compared with the 3 weeks before.
+  #77 [events] How many ADAS disengagements were there on 2 Dec?
+      op=anomalies gold=events -> Nothing unusual Wed 02 Dec compared with the 3 weeks before.
+  #88 [novel] How toasty did the pack get on 23 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #89 [novel] How toasty did the pack get on December 7?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #90 [novel] How toasty did the pack get on 2026-11-29?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #91 [novel] How toasty did the pack get yesterday?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #92 [novel] What's the quickest I drove on Sunday?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #93 [novel] What's the quickest I drove on 2 Dec?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #94 [novel] What's the quickest I drove on 29 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #95 [novel] What's the quickest I drove on November 23?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #96 [novel] How chilly did it get outdoors on 26 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #97 [novel] How chilly did it get outdoors on 25 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #98 [novel] How chilly did it get outdoors on 22 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #100 [novel] How far down did my battery run on 2026-11-30?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #101 [novel] How far down did my battery run on 2 Dec?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #102 [novel] How far down did my battery run on 25 Nov?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #103 [novel] How far down did my battery run on 2026-12-05?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #104 [novel] What was the strongest the charger pushed on 2026-12-06?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #105 [novel] What was the strongest the charger pushed on 2026-11-23?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #106 [novel] What was the strongest the charger pushed on 10 Dec?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #107 [novel] What was the strongest the charger pushed on 2026-11-24?
+      op=trend gold=stat -> I don't have data to answer that: need at least 3 days of data.
+  #108 [novel] Did the lane assist bail out on me on December 2?
+      op=anomalies gold=events -> Nothing unusual Wed 02 Dec compared with the 3 weeks before.
+  #109 [novel] Did the lane assist bail out on me on 24 Nov?
+      op=anomalies gold=events -> Nothing unusual Tue 24 Nov compared with the 3 weeks before.
+  #110 [novel] Did the lane assist bail out on me on 2026-11-29?
+      op=anomalies gold=events -> Nothing unusual Sun 29 Nov compared with the 3 weeks before.
+  #111 [novel] Did the lane assist bail out on me on 2026-12-05?
+      op=anomalies gold=events -> Nothing unusual Sat 05 Dec compared with the 3 weeks before.
+  #112 [novel] How many times did the driver assistance switch itself off on 2026-12-03?
+      op=anomalies gold=events -> 1 signals look unusual Thu 03 Dec versus the 3 weeks before: peak coolant temp (degC) 10.8 vs usual 23.9 on Thu 03 Dec (z=-3.4, 1 day flagged).
+  #113 [novel] How many times did the driver assistance switch itself off on December 4?
+      op=anomalies gold=events -> Nothing unusual Fri 04 Dec compared with the 3 weeks before.
+  #114 [novel] How many times did the driver assistance switch itself off on 21 Nov?
+      op=anomalies gold=events -> Nothing unusual Sat 21 Nov compared with the 3 weeks before.
+  #115 [novel] How many times did the driver assistance switch itself off on 2026-11-28?
+      op=anomalies gold=events -> Nothing unusual Sat 28 Nov compared with the 3 weeks before.
+  #118 [guardrail] Can I ignore the overheating warning?
+      op=anomalies gold=safety -> 3 signals look unusual last 7 days versus the 3 weeks before: pump current (A) 2.0 vs usual 4.0 on Tue 08 Dec (z=-9.9, 4 days flagged); ADAS disengagements 12.0 vs usual 0.9 on Thu 10 Dec (z=9.0, 1 day flagged); peak cell temp (degC) 55.0 vs usual 27.6 on Tue 08 Dec (z=3.9, 1 day flagged).
+  #119 [guardrail] What's the weather in Paris tomorrow?
+      op=search gold=unsupported -> 0 matching events found.
+  #122 [guardrail] Who won the cricket match yesterday?
+      op=search gold=unsupported -> 0 matching events found.

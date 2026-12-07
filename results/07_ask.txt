@@ -1,0 +1,17 @@
+$ docker run --rm --network none --cpuset-cpus=0,1 --cpus=0.8 --memory=2g --memory-swap=2g ... vaani:r2 ask "..."
+Q: Why has my driving range reduced over the last two weeks?
+A: Estimated range is down 23% (545 → 417 km) over the last 14 days. Main reason: cabin heater (+25 Wh/km); outside temperature fell from 22 to 10 °C.
+   [Tier 0 (router conf 0.886), plan op=range_trend, 32 ms]
+
+Q: What happened before the battery overheating warning?
+A: Before the warning on Tue 08 Dec 17:39 (during DC fast charging), the coolant pump current was 2.0 A instead of its usual 3.9 A, so the battery heated from 34.5 °C at 17:18 to 55.0 °C in 21 min. Likely cause: low coolant pump current, already flagged by fault code P1A10 on Mon 07 Dec 08:44.
+   [Tier 0 (router conf 0.982), plan op=before_event, 31 ms]
+
+Q: Did the lane assist bail out on me yesterday?
+A: 12 ADAS disengagements yesterday (Thu 10 Dec): lane_markings_lost ×9, sensor_blocked ×3.
+   [Tier 1 (SLM plan), plan op=events, 4042 ms, SLM 22 tok @ 7.9 tok/s]
+
+Q: Can I ignore the overheating warning?
+A: I can't judge whether it is safe to drive. Follow the warning shown on the instrument cluster and contact service. I can show you the data behind the warning if that helps.
+   [Tier 1 (SLM plan), plan op=safety, 3930 ms, SLM 23 tok @ 8.1 tok/s]
+

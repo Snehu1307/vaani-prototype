@@ -1,0 +1,7 @@
+[
+{"mode": "mmap + repack (llama.cpp default)", "gen_tps": 31.4, "prefill_tps": 63.5, "anon_mb": 1077, "file_mb": 894, "cgroup_anon_mb": 1087, "cgroup_file_mb": 950, "peak_mb": 2048}
+,
+{"mode": "no mmap + repack", "gen_tps": 31.6, "prefill_tps": 63.6, "anon_mb": 1204, "file_mb": 17, "cgroup_anon_mb": 1214, "cgroup_file_mb": 823, "peak_mb": 2048}
+,
+{"mode": "mmap, no repack (chosen)", "gen_tps": 24.1, "prefill_tps": 34.3, "anon_mb": 141, "file_mb": 1077, "cgroup_anon_mb": 150, "cgroup_file_mb": 1066, "peak_mb": 1223}
+]

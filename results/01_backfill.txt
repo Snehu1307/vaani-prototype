@@ -1,0 +1,19 @@
+$ docker run --rm --cpuset-cpus=0,1 --memory=2g --memory-swap=2g -v $PWD/data:/data vaani:r2 backfill
+  day  7/42 done
+  day 14/42 done
+  day 21/42 done
+  day 28/42 done
+  day 35/42 done
+  day 42/42 done
+signals_1hz rows : 265,283  (2026-10-30 08:36:25 -> 2026-12-10 19:04:59)
+trips            : charge None     15
+trips            : drive  city     72
+trips            : drive  highway  21
+events           : adas_disengage   45
+events           : dtc              2
+events           : fast_charge      13
+events           : harsh_brake      48
+events           : log_warning      12
+events           : overtemp_warning 1
+samples ingested : 265,283   info log lines: 97
+store on flash   : 20.8 MB   build time 10 s

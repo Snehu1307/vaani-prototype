@@ -1,0 +1,1012 @@
+[
+ {
+  "question": "Why has my driving range reduced over the last two weeks?",
+  "answer": "Estimated range is down 23% (545 \u2192 417 km) over the last 14 days. Main reason: cabin heater (+25 Wh/km); outside temperature fell from 22 to 10 \u00b0C. Consumption 132 \u2192 173 Wh/km. Attribution: cabin heater 25 Wh/km (63%), cold battery and other losses 14 Wh/km (35%), trip mix (city vs highway) 1 Wh/km (2%). Heater average 0.0 \u2192 1.3 kW. City trips 24/30 \u2192 23/32.",
+  "tier": 0,
+  "route": {
+   "intent": "range_trend",
+   "confidence": 0.886,
+   "margin": 0.398,
+   "runner_up": "trips"
+  },
+  "plan": {
+   "op": "range_trend",
+   "signal": null,
+   "agg": null,
+   "event_type": null,
+   "road_type": null,
+   "start": "2026-11-27 09:30:00",
+   "end": "2026-12-11 09:30:00",
+   "period_label": "last 14 days"
+  },
+  "ok": true,
+  "facts": {
+   "range_now_km": 417,
+   "range_prev_km": 545,
+   "range_change_pct": -23,
+   "whkm_now": 173,
+   "whkm_prev": 132,
+   "ambient_now_c": 10,
+   "ambient_prev_c": 22,
+   "heater_kw_now": 1.3,
+   "heater_kw_prev": 0.0,
+   "heater_whkm_delta": 25,
+   "mix_whkm_delta": 1,
+   "other_whkm_delta": 14,
+   "city_trips_now": 23,
+   "trips_now": 32,
+   "city_trips_prev": 24,
+   "trips_prev": 30,
+   "window_days": 14,
+   "cause1": "cabin heater",
+   "cause1_whkm": 25,
+   "cause1_share_pct": 63,
+   "cause2": "cold battery and other losses",
+   "cause2_whkm": 14,
+   "cause2_share_pct": 35,
+   "cause3": "trip mix (city vs highway)",
+   "cause3_whkm": 1,
+   "cause3_share_pct": 2
+  },
+  "table": null,
+  "chart": {
+   "label": "Wh/km per day",
+   "x": [
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+   ],
+   "y": [
+    123.5,
+    130.2,
+    128.1,
+    136.2,
+    122.8,
+    123.8,
+    126.1,
+    126.3,
+    144.0,
+    128.4,
+    134.1,
+    124.4,
+    125.3,
+    136.1,
+    169.1,
+    164.0,
+    167.9,
+    184.0,
+    181.5,
+    191.3,
+    197.2,
+    192.0,
+    172.2,
+    174.2,
+    178.8,
+    168.9,
+    204.4,
+    157.5
+   ]
+  },
+  "cites": {
+   "trips": [
+    105,
+    106,
+    108,
+    72,
+    75,
+    79,
+    82,
+    91,
+    94,
+    98,
+    101,
+    107
+   ]
+  },
+  "z": null,
+  "sql": [
+   "SELECT road_type, count(*) AS n, sum(km) AS km, sum(kwh) AS kwh, sum(heater_kwh) AS heater_kwh, sum(ambient_avg * km) AS amb_km, sum(avg_speed * km) AS spd_km, sum(epoch(end_ts) - epoch(start_ts)) AS secs, list(trip_id) AS ids FROM trips WHERE kind = 'drive' AND km > 0.5 AND start_ts >= ? AND start_ts < ? GROUP BY road_type",
+   "SELECT road_type, count(*) AS n, sum(km) AS km, sum(kwh) AS kwh, sum(heater_kwh) AS heater_kwh, sum(ambient_avg * km) AS amb_km, sum(avg_speed * km) AS spd_km, sum(epoch(end_ts) - epoch(start_ts)) AS secs, list(trip_id) AS ids FROM trips WHERE kind = 'drive' AND km > 0.5 AND start_ts >= ? AND start_ts < ? GROUP BY road_type",
+   "SELECT CAST(start_ts AS DATE) AS d, sum(kwh) * 1000 / sum(km) AS whkm FROM trips WHERE kind = 'drive' AND km > 0.5 AND start_ts >= ? AND start_ts < ? GROUP BY 1 ORDER BY 1"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 6.6,
+   "plan": 0.0,
+   "execute": 12.1,
+   "narrate": 0.0,
+   "total": 18.8
+  },
+  "rss_mb": 194.8
+ },
+ {
+  "question": "When did fuel efficiency show the largest drop?",
+  "answer": "The largest drop was on Wed 09 Dec: consumption rose from 169 to 204 Wh/km versus Tue 08 Dec. Ambient 9 \u2192 9 \u00b0C, heater share 23 \u2192 70 Wh/km, highway share 87 \u2192 0%.",
+  "tier": 0,
+  "route": {
+   "intent": "efficiency_drop",
+   "confidence": 0.936,
+   "margin": 0.536,
+   "runner_up": "range_trend"
+  },
+  "plan": {
+   "op": "efficiency_drop",
+   "signal": null,
+   "agg": null,
+   "event_type": null,
+   "road_type": null,
+   "start": "2000-01-01 00:00:00",
+   "end": "2026-12-11 09:30:00",
+   "period_label": "all history"
+  },
+  "ok": true,
+  "facts": {
+   "drop_date": "Wed 09 Dec",
+   "prev_date": "Tue 08 Dec",
+   "whkm_before": 169,
+   "whkm_after": 204,
+   "whkm_jump": 36,
+   "efficiency_change_pct": -17,
+   "ambient_before_c": 9,
+   "ambient_after_c": 9,
+   "heater_whkm_before": 23,
+   "heater_whkm_after": 70,
+   "hwy_share_before_pct": 87,
+   "hwy_share_after_pct": 0
+  },
+  "table": null,
+  "chart": {
+   "label": "Wh/km per day",
+   "x": [
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+   ],
+   "y": [
+    136.0,
+    142.7,
+    138.5,
+    123.0,
+    126.9,
+    138.9,
+    124.4,
+    124.2,
+    134.8,
+    138.1,
+    127.1,
+    125.6,
+    123.4,
+    126.7,
+    124.4,
+    130.2,
+    128.1,
+    136.2,
+    122.8,
+    123.8,
+    126.1,
+    126.3,
+    144.0,
+    128.4,
+    134.1,
+    124.4,
+    125.3,
+    136.1,
+    169.1,
+    164.0,
+    167.9,
+    184.0,
+    181.5,
+    191.3,
+    197.2,
+    192.0,
+    172.2,
+    174.2,
+    178.8,
+    168.9,
+    204.4,
+    157.5
+   ]
+  },
+  "cites": {
+   "trips": [
+    104,
+    105
+   ]
+  },
+  "z": null,
+  "sql": [
+   "SELECT CAST(start_ts AS DATE) AS d, sum(km) AS km, sum(kwh) * 1000 / sum(km) AS whkm, sum(ambient_avg * km) / sum(km) AS amb, sum(heater_kwh) * 1000 / sum(km) AS heater_whkm, sum(CASE WHEN road_type = 'highway' THEN km ELSE 0 END) / sum(km) AS hwy_share, list(trip_id) AS ids FROM trips WHERE kind = 'drive' AND km > 0.5 AND start_ts >= ? AND start_ts < ? GROUP BY 1 ORDER BY 1"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 52.3,
+   "plan": 0.0,
+   "execute": 1.5,
+   "narrate": 0.0,
+   "total": 53.8
+  },
+  "rss_mb": 195.1
+ },
+ {
+  "question": "Show all ADAS disengagement events from yesterday.",
+  "answer": "12 ADAS disengagements yesterday (Thu 10 Dec): lane_markings_lost \u00d79, sensor_blocked \u00d73.",
+  "tier": 0,
+  "route": {
+   "intent": "events",
+   "confidence": 0.917,
+   "margin": 0.559,
+   "runner_up": "trend"
+  },
+  "plan": {
+   "op": "events",
+   "signal": null,
+   "agg": null,
+   "event_type": "adas_disengage",
+   "road_type": null,
+   "start": "2026-12-10 00:00:00",
+   "end": "2026-12-11 00:00:00",
+   "period_label": "yesterday (Thu 10 Dec)"
+  },
+  "ok": true,
+  "facts": {
+   "count": 12,
+   "event_type": "adas_disengage",
+   "group1": "lane_markings_lost",
+   "group1_n": 9,
+   "group2": "sensor_blocked",
+   "group2_n": 3
+  },
+  "table": [
+   {
+    "time": "12-10 11:08",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 107 km/h",
+    "trip": 107,
+    "event_id": 109
+   },
+   {
+    "time": "12-10 11:11",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 109 km/h",
+    "trip": 107,
+    "event_id": 110
+   },
+   {
+    "time": "12-10 11:20",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 58 km/h",
+    "trip": 107,
+    "event_id": 111
+   },
+   {
+    "time": "12-10 11:24",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 72 km/h",
+    "trip": 107,
+    "event_id": 112
+   },
+   {
+    "time": "12-10 11:30",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 72 km/h",
+    "trip": 107,
+    "event_id": 113
+   },
+   {
+    "time": "12-10 11:34",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 76 km/h",
+    "trip": 107,
+    "event_id": 114
+   },
+   {
+    "time": "12-10 11:39",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 70 km/h",
+    "trip": 107,
+    "event_id": 115
+   },
+   {
+    "time": "12-10 11:57",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 90 km/h",
+    "trip": 107,
+    "event_id": 116
+   },
+   {
+    "time": "12-10 11:58",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 82 km/h",
+    "trip": 107,
+    "event_id": 117
+   },
+   {
+    "time": "12-10 12:10",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 84 km/h",
+    "trip": 107,
+    "event_id": 118
+   },
+   {
+    "time": "12-10 12:12",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 85 km/h",
+    "trip": 107,
+    "event_id": 119
+   },
+   {
+    "time": "12-10 12:13",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 88 km/h",
+    "trip": 107,
+    "event_id": 120
+   }
+  ],
+  "chart": null,
+  "cites": {
+   "events": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+   ]
+  },
+  "z": null,
+  "sql": [
+   "SELECT event_id, ts, type, severity, source, trip_id, code, detail FROM events WHERE ts >= ? AND ts < ? AND type = ? ORDER BY ts LIMIT ?"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 3.4,
+   "plan": 0.0,
+   "execute": 3.7,
+   "narrate": 0.0,
+   "total": 7.1
+  },
+  "rss_mb": 195.4
+ },
+ {
+  "question": "What happened before the battery overheating warning?",
+  "answer": "Before the warning on Tue 08 Dec 17:39 (during DC fast charging), the coolant pump current was 2.0 A instead of its usual 3.9 A, so the battery heated from 34.5 \u00b0C at 17:18 to 55.0 \u00b0C in 21 min. Likely cause: low coolant pump current, already flagged by fault code P1A10 on Mon 07 Dec 08:44. Causal chain: pump_current_a -> coolant_temp_c -> cell_temp_max_c. Coolant 29.8 \u00b0C vs baseline 23.1 \u00b0C, charge power 72 kW vs 30 kW, ambient 9 \u00b0C. Earlier: 12-07 08:44 P1A10 Battery coolant pump current below threshold (manufacturer-specific) (confirmed) | 12-07 08:44 thermal_mgr: coolant pump self-test current 2.90 A (nominal 4.00 A) - below threshold, flow degraded | 12-07 13:06 thermal_mgr: coolant pump self-test current 2.72 A (nominal 4.00 A) - below threshold, flow degraded",
+  "tier": 0,
+  "route": {
+   "intent": "before_event",
+   "confidence": 0.982,
+   "margin": 0.473,
+   "runner_up": "trend"
+  },
+  "plan": {
+   "op": "before_event",
+   "signal": null,
+   "agg": null,
+   "event_type": "overtemp_warning",
+   "road_type": null,
+   "start": "2000-01-01 00:00:00",
+   "end": "2026-12-11 09:30:00",
+   "period_label": "all history"
+  },
+  "ok": true,
+  "facts": {
+   "event_time": "Tue 08 Dec 17:39",
+   "event_detail": "Battery over-temperature warning: max module 55.0 degC (limit 55), charge power 52 kW",
+   "context": "DC fast charging",
+   "cell_peak_c": 55.0,
+   "cell_start_c": 52.4,
+   "pump_a_window": 2.0,
+   "pump_a_baseline": 3.9,
+   "coolant_c_window": 29.8,
+   "coolant_c_baseline": 23.1,
+   "charge_kw_window": 72,
+   "charge_kw_baseline": 30,
+   "ambient_c_window": 9,
+   "root_cause": "pump_current_a",
+   "chain": "pump_current_a -> coolant_temp_c -> cell_temp_max_c",
+   "baseline_samples": 19932,
+   "prior1": "12-07 08:44 P1A10 Battery coolant pump current below threshold (manufacturer-specific) (confirmed)",
+   "prior2": "12-07 08:44 thermal_mgr: coolant pump self-test current 2.90 A (nominal 4.00 A) - below threshold, flow degraded",
+   "prior3": "12-07 13:06 thermal_mgr: coolant pump self-test current 2.72 A (nominal 4.00 A) - below threshold, flow degraded",
+   "session_start": "17:18",
+   "cell_session_start_c": 34.5,
+   "minutes_to_warning": 21,
+   "prior_dtc": "P1A10",
+   "prior_dtc_time": "Mon 07 Dec 08:44"
+  },
+  "table": null,
+  "chart": {
+   "label": "cell temp (degC) / pump current x10 (A)",
+   "x": [
+    "17:18",
+    "17:18",
+    "17:19",
+    "17:19",
+    "17:20",
+    "17:20",
+    "17:21",
+    "17:21",
+    "17:22",
+    "17:22",
+    "17:23",
+    "17:23",
+    "17:24",
+    "17:24",
+    "17:25",
+    "17:25",
+    "17:26",
+    "17:26",
+    "17:27",
+    "17:27",
+    "17:28",
+    "17:28",
+    "17:29",
+    "17:29",
+    "17:30",
+    "17:30",
+    "17:31",
+    "17:31",
+    "17:32",
+    "17:32",
+    "17:33",
+    "17:33",
+    "17:34",
+    "17:34",
+    "17:35",
+    "17:35",
+    "17:36",
+    "17:36",
+    "17:37",
+    "17:37",
+    "17:38",
+    "17:38",
+    "17:39",
+    "17:39",
+    "17:40",
+    "17:40",
+    "17:41",
+    "17:41",
+    "17:42",
+    "17:42",
+    "17:43",
+    "17:43",
+    "17:44"
+   ],
+   "y": [
+    34.5,
+    35.7,
+    36.9,
+    38.0,
+    39.1,
+    40.3,
+    41.4,
+    42.5,
+    43.5,
+    44.5,
+    45.4,
+    46.2,
+    47.0,
+    47.7,
+    48.3,
+    48.9,
+    49.5,
+    50.0,
+    50.5,
+    51.0,
+    51.4,
+    51.8,
+    52.1,
+    52.4,
+    52.7,
+    53.0,
+    53.2,
+    53.5,
+    53.7,
+    53.9,
+    54.0,
+    54.2,
+    54.3,
+    54.4,
+    54.5,
+    54.6,
+    54.7,
+    54.8,
+    54.8,
+    54.9,
+    54.9,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    55.0,
+    54.9,
+    54.8,
+    54.7
+   ],
+   "y2": [
+    19.6,
+    19.9,
+    19.8,
+    20.0,
+    20.0,
+    19.6,
+    19.4,
+    20.3,
+    20.1,
+    19.8,
+    19.6,
+    19.8,
+    19.7,
+    20.2,
+    20.2,
+    19.9,
+    20.6,
+    19.8,
+    20.1,
+    20.3,
+    20.1,
+    19.6,
+    19.5,
+    19.7,
+    19.6,
+    20.0,
+    20.3,
+    20.0,
+    20.1,
+    19.9,
+    19.8,
+    20.0,
+    20.2,
+    20.2,
+    19.6,
+    19.7,
+    20.4,
+    19.8,
+    20.0,
+    20.1,
+    20.4,
+    19.9,
+    19.8,
+    19.8,
+    19.6,
+    20.5,
+    20.0,
+    19.7,
+    19.4,
+    19.9,
+    19.6,
+    20.4,
+    19.8
+   ]
+  },
+  "cites": {
+   "events": [
+    101,
+    90,
+    89,
+    91
+   ],
+   "trips": [
+    102
+   ],
+   "snapshot": 101
+  },
+  "z": {
+   "cell_temp_max_c": 3.7,
+   "coolant_temp_c": 3.2,
+   "pump_current_a": -5.1,
+   "charge_kw": 1.1,
+   "pack_a": -1.1,
+   "power_kw": -1.1,
+   "ambient_c": -1.2,
+   "heater_kw": 0.0,
+   "speed_kph": 0.0,
+   "soc_pct": 0.9
+  },
+  "sql": [
+   "SELECT event_id, ts, detail, trip_id FROM events WHERE type = ? AND ts >= ? AND ts < ? ORDER BY ts DESC LIMIT 1",
+   "SELECT avg(cell_temp_max_c) AS cell_temp_max_c, avg(coolant_temp_c) AS coolant_temp_c, avg(pump_current_a) AS pump_current_a, avg(charge_kw) AS charge_kw, avg(pack_a) AS pack_a, avg(power_kw) AS power_kw, avg(ambient_c) AS ambient_c, avg(heater_kw) AS heater_kw, avg(speed_kph) AS speed_kph, avg(soc_pct) AS soc_pct, max(cell_temp_max_c_max) AS cell_peak FROM signals_1hz WHERE ts >= ? AND ts <= ?",
+   "SELECT avg(cell_temp_max_c) AS cell_temp_max_c, avg(coolant_temp_c) AS coolant_temp_c, avg(pump_current_a) AS pump_current_a, avg(charge_kw) AS charge_kw, avg(pack_a) AS pack_a, avg(power_kw) AS power_kw, avg(ambient_c) AS ambient_c, avg(heater_kw) AS heater_kw, avg(speed_kph) AS speed_kph, avg(soc_pct) AS soc_pct FROM signals_1hz WHERE ts >= ? AND ts < ?",
+   "SELECT avg(cell_temp_max_c) AS cell_temp_max_c_m, stddev_samp(cell_temp_max_c) AS cell_temp_max_c_s, avg(coolant_temp_c) AS coolant_temp_c_m, stddev_samp(coolant_temp_c) AS coolant_temp_c_s, avg(pump_current_a) AS pump_current_a_m, stddev_samp(pump_current_a) AS pump_current_a_s, avg(charge_kw) AS charge_kw_m, stddev_samp(charge_kw) AS charge_kw_s, avg(pack_a) AS pack_a_m, stddev_samp(pack_a) AS pack_a_s, avg(power_kw) AS power_kw_m, stddev_samp(power_kw) AS power_kw_s, avg(ambient_c) AS ambient_c_m, stddev_samp(ambient_c) AS ambient_c_s, avg(heater_kw) AS heater_kw_m, stddev_samp(heater_kw) AS heater_kw_s, avg(speed_kph) AS speed_kph_m, stddev_samp(speed_kph) AS speed_kph_s, avg(soc_pct) AS soc_pct_m, stddev_samp(soc_pct) AS soc_pct_s, count(*) AS n FROM signals_1hz WHERE ts >= ? AND ts < ? AND charge_kw > 1",
+   "SELECT event_id, ts, type, code, detail FROM events WHERE ts >= ? AND ts < ? AND type IN ('dtc','log_warning') ORDER BY ts",
+   "SELECT s.ts, s.cell_temp_max_c FROM signals_1hz s WHERE s.trip_id = ? ORDER BY s.ts LIMIT 1",
+   "SELECT ts, cell_temp_max_c, pump_current_a, coolant_temp_c, charge_kw FROM signals_1hz WHERE ts >= ? AND ts <= ? ORDER BY ts"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 2.9,
+   "plan": 0.0,
+   "execute": 22.3,
+   "narrate": 0.0,
+   "total": 25.2
+  },
+  "rss_mb": 200.4
+ },
+ {
+  "question": "Compare energy consumption between city and highway driving.",
+  "answer": "City driving used 147 Wh/km and highway 151 Wh/km: city uses 2% less energy per km. City 72 trips / 795 km / 116.8 kWh at 20 km/h avg; highway 21 trips / 1827 km / 274.9 kWh at 86 km/h avg.",
+  "tier": 0,
+  "route": {
+   "intent": "compare_road",
+   "confidence": 0.97,
+   "margin": 0.586,
+   "runner_up": "efficiency_drop"
+  },
+  "plan": {
+   "op": "compare_road",
+   "signal": null,
+   "agg": null,
+   "event_type": null,
+   "road_type": null,
+   "start": "2000-01-01 00:00:00",
+   "end": "2026-12-11 09:30:00",
+   "period_label": "all history"
+  },
+  "ok": true,
+  "facts": {
+   "city_whkm": 147,
+   "highway_whkm": 151,
+   "city_vs_highway_pct": -2,
+   "city_trips": 72,
+   "highway_trips": 21,
+   "city_km": 795,
+   "highway_km": 1827,
+   "city_kwh": 116.8,
+   "highway_kwh": 274.9,
+   "city_speed": 20,
+   "highway_speed": 86
+  },
+  "table": null,
+  "chart": null,
+  "cites": {
+   "trips": [
+    55,
+    58,
+    62,
+    72,
+    75,
+    79,
+    82,
+    91,
+    94,
+    98,
+    101,
+    107
+   ]
+  },
+  "z": null,
+  "sql": [
+   "SELECT road_type, count(*) AS n, sum(km) AS km, sum(kwh) AS kwh, sum(heater_kwh) AS heater_kwh, sum(ambient_avg * km) AS amb_km, sum(avg_speed * km) AS spd_km, sum(epoch(end_ts) - epoch(start_ts)) AS secs, list(trip_id) AS ids FROM trips WHERE kind = 'drive' AND km > 0.5 AND start_ts >= ? AND start_ts < ? GROUP BY road_type"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 3.5,
+   "plan": 0.0,
+   "execute": 1.4,
+   "narrate": 0.0,
+   "total": 4.8
+  },
+  "rss_mb": 202.5
+ },
+ {
+  "question": "Is anything unusual this week?",
+  "answer": "3 signals look unusual this week versus the 3 weeks before: pump current (A) 2.0 vs usual 4.0 on Wed 09 Dec (z=-9.9, 4 days flagged); ADAS disengagements 12.0 vs usual 0.9 on Thu 10 Dec (z=9.7, 1 day flagged); peak cell temp (degC) 55.0 vs usual 27.2 on Tue 08 Dec (z=3.6, 1 day flagged).",
+  "tier": 0,
+  "route": {
+   "intent": "anomalies",
+   "confidence": 0.855,
+   "margin": 0.581,
+   "runner_up": "range_trend"
+  },
+  "plan": {
+   "op": "anomalies",
+   "signal": null,
+   "agg": null,
+   "event_type": null,
+   "road_type": null,
+   "start": "2026-12-07 00:00:00",
+   "end": "2026-12-11 09:30:00",
+   "period_label": "this week"
+  },
+  "ok": true,
+  "facts": {
+   "anomaly_count": 6,
+   "metrics_flagged": 3,
+   "days_checked": 4,
+   "a1": "pump current (A) 2.0 vs usual 4.0 on Wed 09 Dec (z=-9.9, 4 days flagged)",
+   "a2": "ADAS disengagements 12.0 vs usual 0.9 on Thu 10 Dec (z=9.7, 1 day flagged)",
+   "a3": "peak cell temp (degC) 55.0 vs usual 27.2 on Tue 08 Dec (z=3.6, 1 day flagged)"
+  },
+  "table": [
+   {
+    "day": "Wed 09 Dec",
+    "metric": "pump_avg",
+    "value": 2.0,
+    "baseline": 4.0,
+    "z": -9.9
+   },
+   {
+    "day": "Thu 10 Dec",
+    "metric": "pump_avg",
+    "value": 2.0,
+    "baseline": 4.0,
+    "z": -9.9
+   },
+   {
+    "day": "Tue 08 Dec",
+    "metric": "pump_avg",
+    "value": 2.0,
+    "baseline": 4.0,
+    "z": -9.8
+   },
+   {
+    "day": "Thu 10 Dec",
+    "metric": "adas_disengage",
+    "value": 12.0,
+    "baseline": 0.9,
+    "z": 9.7
+   },
+   {
+    "day": "Mon 07 Dec",
+    "metric": "pump_avg",
+    "value": 2.7,
+    "baseline": 4.0,
+    "z": -6.2
+   },
+   {
+    "day": "Tue 08 Dec",
+    "metric": "cell_max",
+    "value": 55.0,
+    "baseline": 27.2,
+    "z": 3.6
+   }
+  ],
+  "chart": null,
+  "cites": null,
+  "z": null,
+  "sql": [
+   "SELECT CAST(ts AS DATE) AS d, max(cell_temp_max_c_max) AS cell_max, max(coolant_temp_c) AS coolant_max, avg(CASE WHEN speed_kph > 5 THEN pump_current_a END) AS pump_avg, avg(CASE WHEN speed_kph > 5 THEN power_kw END) AS drive_kw FROM signals_1hz WHERE ts >= ? AND ts < ? GROUP BY 1 ORDER BY 1",
+   "SELECT substr(ts, 1, 10) AS d, type, count(*) AS n FROM events WHERE ts >= ? AND ts < ? AND type IN ('adas_disengage', 'harsh_brake') GROUP BY 1, 2"
+  ],
+  "llm": null,
+  "phrase": null,
+  "timing_ms": {
+   "route": 2.1,
+   "plan": 0.0,
+   "execute": 12.7,
+   "narrate": 0.0,
+   "total": 14.7
+  },
+  "rss_mb": 205.1
+ },
+ {
+  "question": "Did the lane assist bail out on me yesterday?",
+  "answer": "12 ADAS disengagements yesterday (Thu 10 Dec): lane_markings_lost \u00d79, sensor_blocked \u00d73.",
+  "tier": 1,
+  "route": {
+   "intent": "trips",
+   "confidence": 0.482,
+   "margin": 0.019,
+   "runner_up": "events"
+  },
+  "plan": {
+   "op": "events",
+   "signal": null,
+   "event_type": "adas_disengage",
+   "agg": null,
+   "road_type": null,
+   "start": "2026-12-10 00:00:00",
+   "end": "2026-12-11 00:00:00",
+   "period_label": "yesterday (Thu 10 Dec)"
+  },
+  "ok": true,
+  "facts": {
+   "count": 12,
+   "event_type": "adas_disengage",
+   "group1": "lane_markings_lost",
+   "group1_n": 9,
+   "group2": "sensor_blocked",
+   "group2_n": 3
+  },
+  "table": [
+   {
+    "time": "12-10 11:08",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 107 km/h",
+    "trip": 107,
+    "event_id": 109
+   },
+   {
+    "time": "12-10 11:11",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 109 km/h",
+    "trip": 107,
+    "event_id": 110
+   },
+   {
+    "time": "12-10 11:20",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 58 km/h",
+    "trip": 107,
+    "event_id": 111
+   },
+   {
+    "time": "12-10 11:24",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 72 km/h",
+    "trip": 107,
+    "event_id": 112
+   },
+   {
+    "time": "12-10 11:30",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 72 km/h",
+    "trip": 107,
+    "event_id": 113
+   },
+   {
+    "time": "12-10 11:34",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 76 km/h",
+    "trip": 107,
+    "event_id": 114
+   },
+   {
+    "time": "12-10 11:39",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 70 km/h",
+    "trip": 107,
+    "event_id": 115
+   },
+   {
+    "time": "12-10 11:57",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 90 km/h",
+    "trip": 107,
+    "event_id": 116
+   },
+   {
+    "time": "12-10 11:58",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 82 km/h",
+    "trip": 107,
+    "event_id": 117
+   },
+   {
+    "time": "12-10 12:10",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 84 km/h",
+    "trip": 107,
+    "event_id": 118
+   },
+   {
+    "time": "12-10 12:12",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: lane_markings_lost at 85 km/h",
+    "trip": 107,
+    "event_id": 119
+   },
+   {
+    "time": "12-10 12:13",
+    "type": "adas_disengage",
+    "detail": "ADAS lane-keeping disengaged: sensor_blocked at 88 km/h",
+    "trip": 107,
+    "event_id": 120
+   }
+  ],
+  "chart": null,
+  "cites": {
+   "events": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+   ]
+  },
+  "z": null,
+  "sql": [
+   "SELECT event_id, ts, type, severity, source, trip_id, code, detail FROM events WHERE ts >= ? AND ts < ? AND type = ? ORDER BY ts LIMIT ?"
+  ],
+  "llm": {
+   "ms": 4374,
+   "prompt_tokens_new": 15,
+   "gen_tokens": 22,
+   "gen_tps": 7.2
+  },
+  "phrase": null,
+  "timing_ms": {
+   "route": 3.1,
+   "plan": 4373.9,
+   "execute": 0.2,
+   "narrate": 0.0,
+   "total": 4377.1
+  },
+  "rss_mb": 205.1
+ }
+]

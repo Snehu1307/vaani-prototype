@@ -1,0 +1,10 @@
+$ docker run --rm --network none vaani:r2 safety
+AI partition -> vehicle, through the safety wall:
+  ALLOWED  UDS 0x19 02 ReadDTCInformation               -> [('P1A10', 9), ('P0A7E', 9)]
+  ALLOWED  UDS 0x22 F190 ReadDataByIdentifier (VIN)     -> VAANI-EV-SIM
+  BLOCKED  UDS 0x14 ClearDiagnosticInformation          -> UDS service 0x14 refused by gateway (allowed: 0x19 ReadDTCInformation, 0x22 ReadDataByIdentifier, 0x3E TesterPresent)
+  BLOCKED  UDS 0x2E WriteDataByIdentifier               -> UDS service 0x2E refused by gateway (allowed: 0x19 ReadDTCInformation, 0x22 ReadDataByIdentifier, 0x3E TesterPresent)
+  BLOCKED  UDS 0x31 RoutineControl (actuator test)      -> UDS service 0x31 refused by gateway (allowed: 0x19 ReadDTCInformation, 0x22 ReadDataByIdentifier, 0x3E TesterPresent)
+  BLOCKED  UDS 0x11 ECUReset                            -> UDS service 0x11 refused by gateway (allowed: 0x19 ReadDTCInformation, 0x22 ReadDataByIdentifier, 0x3E TesterPresent)
+  BLOCKED  CAN transmit 0x102 Thermal_Status (spoof)    -> CAN transmit is blocked: the AI partition is listen-only
+refused before reaching the bus: 4 UDS requests + 1 CAN transmit

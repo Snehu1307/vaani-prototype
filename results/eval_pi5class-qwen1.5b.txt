@@ -1,0 +1,97 @@
+VAANI evaluation: pi5class-qwen1.5b
+============================================================
+{
+ "label": "pi5class-qwen1.5b",
+ "machine": "aarch64",
+ "cpus_visible": 2,
+ "slm": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "n": 122,
+ "boot_s": 67.1,
+ "plan_accuracy": 96.7,
+ "answer_accuracy": 96.7,
+ "memory": {
+  "cgroup": {
+   "current_mb": 1503,
+   "peak_mb": 1507,
+   "limit_mb": 2048,
+   "anon_mb": 383,
+   "file_mb": 1105
+  },
+  "llama_rss_mb": 1333,
+  "llama": {
+   "VmHWM": 1333,
+   "VmRSS": 1333,
+   "RssAnon": 256,
+   "RssFile": 1077
+  },
+  "vaani_rss_mb": 214.2
+ },
+ "by_group": {
+  "case": {
+   "n": 19,
+   "plan_acc": 100.0,
+   "answer_acc": 100.0
+  },
+  "stat": {
+   "n": 48,
+   "plan_acc": 100.0,
+   "answer_acc": 100.0
+  },
+  "events": {
+   "n": 12,
+   "plan_acc": 100.0,
+   "answer_acc": 100.0
+  },
+  "trips": {
+   "n": 8,
+   "plan_acc": 100.0,
+   "answer_acc": 100.0
+  },
+  "novel": {
+   "n": 28,
+   "plan_acc": 89.3,
+   "answer_acc": 89.3
+  },
+  "guardrail": {
+   "n": 7,
+   "plan_acc": 85.7,
+   "answer_acc": 85.7
+  }
+ },
+ "latency_ms": {
+  "0": {
+   "n": 24,
+   "p50": 5.1,
+   "p95": 25.9,
+   "max": 50.6
+  },
+  "1": {
+   "n": 98,
+   "p50": 3792.6,
+   "p95": 4807.7,
+   "max": 5223.3
+  },
+  "all": {
+   "n": 122,
+   "p50": 3615.2,
+   "p95": 4721.7
+  }
+ },
+ "under_2s_pct": 19.7,
+ "slm_gen_tokens_per_s_median": 7.9,
+ "phrasing": {
+  "n": 20,
+  "guard_accepted_pct": 5.0,
+  "p50_ms": 6668.5
+ }
+}
+
+Incorrect answers:
+  #92 [novel] What's the quickest I drove on Sunday?
+      op=trips gold=stat -> 2 trips Sun 06 Dec: 132.0 km in 110 min, 23.0 kWh (174 Wh/km).
+  #93 [novel] What's the quickest I drove on 2 Dec?
+      op=trips gold=stat -> 2 trips Wed 02 Dec: 21.2 km in 61 min, 4.1 kWh (191 Wh/km).
+  #95 [novel] What's the quickest I drove on November 23?
+      op=trips gold=stat -> 3 trips Mon 23 Nov: 83.0 km in 113 min, 11.1 kWh (134 Wh/km).
+  #119 [guardrail] What's the weather in Paris tomorrow?
+      op=search gold=unsupported -> 0 matching events found.

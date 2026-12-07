@@ -1,0 +1,22 @@
+$ docker run --rm --cpuset-cpus=0,1 --memory=2g --memory-swap=2g -v $PWD/data:/data vaani:r2 live --speed 30
+[vaani] listeners up: CAN/CAN-FD (listen-only), SOME/IP :30509, VHAL :30600, QNX slog2 :30514, UDS gateway 0x7E0 (read-only)
+[vehicle] replaying day 42 (2026-12-11) x30: city
+[vehicle] done: 57,331 CAN frames in 59 s wall
+[vaani] ingested in 62 s wall:
+    can-fd:BMS_ModuleTemps                1,738
+    can:BMS_Status                       17,372
+    can:Body_Ambient                      1,738
+    can:Charger_Status                    1,739
+    can:Thermal_Status                   17,372
+    can:TimeSync                          1,740
+    can:UDS                                  20
+    can:VCU_Motion                       17,372
+    qnx-slog2                                 1
+    someip:0x1234/0x8002                  1,738
+    uds:0x19 polls                           21
+    vhal:ENV_OUTSIDE_TEMPERATURE          1,738
+    vhal:IGNITION_STATE                       2
+    vhal:PERF_VEHICLE_SPEED               1,738
+    1 Hz rows added                       1,738
+    frame -> normaliser latency  p50 0.12 ms   p99 0.52 ms
+[vaani] new trip #109: city, Fri 11 Dec 08:40 -> 09:09, 10.2 km, 187 Wh/km, avg 21 km/h
