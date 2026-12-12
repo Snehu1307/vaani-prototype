@@ -193,7 +193,7 @@ async function status() {
     row("Trips and events", `${s.trips} · ${s.events}`) + row("Store on flash", `${s.store_mb} MB`) + row("Network", "none (offline)");
   if (s.live) {
     const keys = Object.keys(s.live).sort();
-    $("bus").innerHTML = keys.map(k => `<span>${esc(k.padEnd(30, " ").replace(/ /g, "&nbsp;"))}</span>${s.live[k].toLocaleString()}`).join("<br>") + (s.live_running ? "<br><span>streaming…</span>" : "");
+    $("bus").innerHTML = keys.map(k => `<span>${esc(k.padEnd(30, " ")).replace(/ /g, "&nbsp;")}</span>${s.live[k].toLocaleString()}`).join("<br>") + (s.live_running ? "<br><span>streaming…</span>" : "");
   }
 }
 $("live").onclick = async () => { await fetch("/api/live", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"}); $("live").textContent = "Streaming today's drive"; };
